@@ -1,0 +1,44 @@
+-- development by Stryk
+local function ApplySkybo-- FUNGSI DOWNLOAD YANG LEBIH STABIL
+local function DownloadAndApply()
+    local Lighting = game:GetService("Lighting")
+    local Links = {
+        up = "https://raw.githubusercontent.com/Xen-script/custom-sky/refs/heads/main/sky512_up.png",
+        rt = "https://raw.githubusercontent.com/Xen-script/custom-sky/refs/heads/main/sky512_rt.png",
+        lf = "https://raw.githubusercontent.com/Xen-script/custom-sky/refs/heads/main/sky512_lf.png",
+        ft = "https://raw.githubusercontent.com/Xen-script/custom-sky/refs/heads/main/sky512_ft.png",
+        dn = "https://raw.githubusercontent.com/Xen-script/custom-sky/refs/heads/main/sky512_dn.png",
+        bk = "https://raw.githubusercontent.com/Xen-script/custom-sky/refs/heads/main/sky512_bk.png"
+    }
+
+    for name, url in pairs(Links) do
+        local fileName = "Xit-hub_"..name..".png"
+        -- Cek apakah file sudah ada, kalau belum, download
+        if not isfile(fileName) then
+            print("Downloading: " .. name)
+            local success, response = pcall(function()
+                return game:HttpGet(url)
+            end)
+            
+            if success and response then
+                writefile(fileName, response)
+            else
+                warn("Gagal download: " .. name)
+            end
+        end
+    end
+
+    -- Hapus Sky lama & pasang yang baru
+    for _, child in pairs(Lighting:GetChildren()) do
+        if child:IsA("Sky") then child:Destroy() end
+    end
+
+    local sky = Instance.new("Sky", Lighting)
+    sky.Name = "Xit hub_Sky"
+    sky.SkyboxUp = getcustomasset("Xit hub_up.png")
+    sky.SkyboxRt = getcustomasset("Xit hub_rt.png")
+    sky.SkyboxLf = getcustomasset("Xit hub_lf.png")
+    sky.SkyboxFt = getcustomasset("Xit hub_ft.png")
+    sky.SkyboxDn = getcustomasset("Xit hub_dn.png")
+    sky.SkyboxBk = getcustomasset("Xit hub_bk.png")
+end
