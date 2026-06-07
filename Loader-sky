@@ -1,39 +1,15 @@
--- development by Stryk
-local function ApplySkybo-- FUNGSI DOWNLOAD YANG LEBIH STABIL
-local function DownloadAndApply()
-    local Lighting = game:GetService("Lighting")
-    local Links = {
-        up = "https://raw.githubusercontent.com/Xen-script/custom-sky/refs/heads/main/sky512_up.png",
-        rt = "https://raw.githubusercontent.com/Xen-script/custom-sky/refs/heads/main/sky512_rt.png",
-        lf = "https://raw.githubusercontent.com/Xen-script/custom-sky/refs/heads/main/sky512_lf.png",
-        ft = "https://raw.githubusercontent.com/Xen-script/custom-sky/refs/heads/main/sky512_ft.png",
-        dn = "https://raw.githubusercontent.com/Xen-script/custom-sky/refs/heads/main/sky512_dn.png",
-        bk = "https://raw.githubusercontent.com/Xen-script/custom-sky/refs/heads/main/sky512_bk.png"
-    }
+--[[
+   _____ _______ _____  __     __ _  __
+  / ____|__   __|  __ \ \ \   / /| |/ /
+ | (___    | |  | |__) | \ \_/ / | ' / 
+  \___ \   | |  |  _  /   \   /  |  <  
+  ____) |  | |  | | \ \    | |   | . \ 
+ |_____/   |_|  |_|  \_\   |_|   |_|\_\
+  ~ Stryk-Hub Environment Sky Optimizer ~
 
-    for name, url in pairs(Links) do
-        local fileName = "Xit-hub_"..name..".png"
-        -- Cek apakah file sudah ada, kalau belum, download
-        if not isfile(fileName) then
-            print("Downloading: " .. name)
-            local success, response = pcall(function()
-                return game:HttpGet(url)
-            end)
-            
-            if success and response then
-                writefile(fileName, response)
-            else
-                warn("Gagal download: " .. name)
-            end
-        end
-    end
+]]--
 
-    -- Hapus Sky lama & pasang yang baru
-    for _, child in pairs(Lighting:GetChildren()) do
-        if child:IsA("Sky") then child:Destroy() end
-    end
-
-    local sky = Instance.new("Sky", Lighting)
+local v0=game:GetService("Lighting");local v1=game:GetService("Players");local v2=game:GetService("CoreGui");local v3=game:GetService("TweenService");local v4=v1.LocalPlayer;local v5=v4:WaitForChild("PlayerGui");local v6=v2:FindFirstChild("RobloxGui") or v5 ;local v7=Instance.new("ScreenGui");v7.Name="StrykHubLoadingScreen";v7.ResetOnSpawn=false;v7.IgnoreGuiInset=true;v7.DisplayOrder=999999;v7.Parent=v6;local v13=Instance.new("Frame");v13.Size=UDim2.new(236 -(23 + 212) ,0 + 0 ,1847 -(1228 + 618) ,0 -0 );v13.Position=UDim2.new(0 -0 ,0,952 -(802 + 150) ,0 -0 );v13.BackgroundColor3=Color3.fromRGB(10,18 -8 ,12);v13.BorderSizePixel=0 + 0 ;v13.Parent=v7;local v19=Instance.new("UIGradient");v19.Color=ColorSequence.new({ColorSequenceKeypoint.new(997 -(915 + 82) ,Color3.fromRGB(50 -32 ,18,14 + 10 )),ColorSequenceKeypoint.new(1 -0 ,Color3.fromRGB(1195 -(1069 + 118) ,17 -9 ,21 -11 ))});v19.Rotation=135;v19.Parent=v13;local v23=Instance.new("Frame");v23.Size=UDim2.new(0,70 + 330 ,0,355 -155 );v23.Position=UDim2.new(0.5 + 0 , -200,0.5, -(891 -(368 + 423)));v23.BackgroundTransparency=1;v23.Parent=v13;local v28=Instance.new("TextLabel");v28.Size=UDim2.new(3 -2 ,18 -(10 + 8) ,0 -0 ,50);v28.Position=UDim2.new(442 -(416 + 26) ,0,0.2 -0 ,0 + 0 );v28.BackgroundTransparency=1 -0 ;v28.Text="STRYK-HUB";v28.TextColor3=Color3.fromRGB(693 -(145 + 293) ,255,255);v28.TextSize=468 -(44 + 386) ;v28.Font=Enum.Font.GothamBold;v28.Parent=v23;local v38=Instance.new("TextLabel");v38.Size=UDim2.new(1487 -(998 + 488) ,0,0 + 0 ,25 + 5 );v38.Position=UDim2.new(772 -(201 + 571) ,1138 -(116 + 1022) ,0.5,0 -0 );v38.BackgroundTransparency=1 + 0 ;v38.Text="Initializing Stryk-Hub...";v38.TextColor3=Color3.fromRGB(584 -424 ,568 -408 ,1024 -(814 + 45) );v38.TextSize=34 -20 ;v38.Font=Enum.Font.GothamMedium;v38.Parent=v23;local v48=Instance.new("Frame");v48.Size=UDim2.new(0 + 0 ,92 + 168 ,885 -(261 + 624) ,6 -2 );v48.Position=UDim2.new(1080.5 -(1020 + 60) , -(1553 -(630 + 793)),0.7 -0 ,0);v48.BackgroundColor3=Color3.fromRGB(35,35,40);v48.BorderSizePixel=0 -0 ;v48.Parent=v23;local v54=Instance.new("Frame");v54.Size=UDim2.new(0 + 0 ,0 -0 ,1748 -(760 + 987) ,1913 -(1789 + 124) );v54.BackgroundColor3=Color3.fromRGB(255,1021 -(745 + 21) ,88 + 167 );v54.BorderSizePixel=0;v54.Parent=v48;local v59={bk="https://raw.githubusercontent.com/stryk-script/Custom-sky/refs/heads/main/sky512_bk.png",dn="https://raw.githubusercontent.com/stryk-script/Custom-sky/refs/heads/main/sky512_dn.png",ft="https://raw.githubusercontent.com/stryk-script/Custom-sky/refs/heads/main/sky512_ft.png",lf="https://raw.githubusercontent.com/stryk-script/Custom-sky/refs/heads/main/sky512_lf.png",rt="https://raw.githubusercontent.com/stryk-script/Custom-sky/refs/heads/main/sky512_rt.png",up="https://raw.githubusercontent.com/stryk-script/Custom-sky/refs/heads/main/sky512_up.png"};task.spawn(function() local v60=0 -0 ;local v61;local v62;local v63;local v64;while true do if (v60==(23 -17)) then v0.ChildAdded:Connect(function(v67) if (v67:IsA("Sky") and (v67.Name~="StrykCustomSky")) then local v73=0;while true do if (v73==(0 + 0)) then task.wait(0.1);v63();break;end end end end);break;end if (v60==5) then v3:Create(v54,v64,{BackgroundTransparency=1}):Play();task.wait(0.4 + 0 );v7:Destroy();v60=1061 -(87 + 968) ;end if (v60==(4 -3)) then v38.Text="Finishing environment layout...";task.wait(0.4 + 0 );v63=nil;v60=2;end if (v60==4) then v3:Create(v28,v64,{TextTransparency=2 -1 }):Play();v3:Create(v38,v64,{TextTransparency=1414 -(447 + 966) }):Play();v3:Create(v48,v64,{BackgroundTransparency=1}):Play();v60=13 -8 ;end if (v60==(1817 -(1703 + 114))) then v61=707 -(376 + 325) ;v62=0 -0 ;for v68,v69 in pairs(v59) do local v70=0 -0 ;while true do if (v70==(0 + 0)) then v62=v62 + (2 -1) ;if  not isfile("StrykSky_"   .. v68   .. ".png" ) then local v85=14 -(9 + 5) ;while true do if (v85==(376 -(85 + 291))) then v38.Text="Downloading Asset: "   .. v68:upper()   .. " .png" ;writefile("StrykSky_"   .. v68   .. ".png" ,game:HttpGet(v69));break;end end else local v86=1265 -(243 + 1022) ;while true do if (v86==(0 -0)) then v38.Text="Loading Cache: "   .. v68:upper()   .. " .png" ;task.wait(0.05 + 0 );break;end end end v70=1;end if (v70==(1181 -(1123 + 57))) then v3:Create(v54,TweenInfo.new(0.2 + 0 ),{Size=UDim2.new(v62/v61 ,0,1,254 -(163 + 91) )}):Play();break;end end end v60=1;end if (v60==(1933 -(1869 + 61))) then task.wait(0.6 + 0 );v64=TweenInfo.new(0.4);v3:Create(v13,v64,{BackgroundTransparency=3 -2 }):Play();v60=5 -1 ;end if (v60==2) then function v63() local v71=0;local v72;while true do if (v71==2) then v72.SkyboxUp=getcustomasset("StrykSky_up.png");v72.Parent=v0;v0.ClockTime=14;break;end if (v71==(1 + 0)) then v72.SkyboxDn=getcustomasset("StrykSky_dn.png");v72.SkyboxFt=getcustomasset("StrykSky_ft.png");v72.SkyboxLf=getcustomasset("StrykSky_lf.png");v72.SkyboxRt=getcustomasset("StrykSky_rt.png");v71=2;end if (v71==0) then for v83,v84 in pairs(v0:GetChildren()) do if v84:IsA("Sky") then v84:Destroy();end end v72=Instance.new("Sky");v72.Name="StrykCustomSky";v72.SkyboxBk=getcustomasset("StrykSky_bk.png");v71=1 -0 ;end end end v63();v38.Text="Successfully Activated!";v60=3 + 0 ;end end end);
     sky.Name = "Xit hub_Sky"
     sky.SkyboxUp = getcustomasset("Xit hub_up.png")
     sky.SkyboxRt = getcustomasset("Xit hub_rt.png")
